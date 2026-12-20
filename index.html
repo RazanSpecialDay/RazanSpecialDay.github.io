@@ -61,10 +61,6 @@ button {
   background: #b97e92;
   color: white;
 }
-.no {
-  background: transparent;
-  color: #985b70;
-}
 .details {
   border-top: 1px solid #dfb8c5;
   border-bottom: 1px solid #dfb8c5;
@@ -129,7 +125,6 @@ button {
 
   <p>Will you join me?</p>
   <button class="yes" onclick="celebrate()">Of course! ♡</button>
-  <button class="no" onclick="later()">Maybe later</button>
 
   <p class="signature">With love, Asayel ♡</p>
 </div>
@@ -145,13 +140,6 @@ button {
   </div>
   <p>See you, pretty girl! ♡</p>
   <p class="signature">Love, Asayel</p>
-</div>
-
-<div class="card hidden" id="later">
-  <div class="bow">💗</div>
-  <h1>Another little date?</h1>
-  <p>We can always find another time to celebrate together.</p>
-  <button class="yes" onclick="back()">Go back ♡</button>
 </div>
 
 <script>
@@ -179,14 +167,6 @@ function celebrate() {
     document.body.appendChild(p);
     setTimeout(() => p.remove(), 6500);
   }
-}
-
-function later() {
-  show('later');
-}
-
-function back() {
-  show('invite');
 }
 </script>
 
