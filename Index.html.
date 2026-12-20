@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razan's Special Day</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7e3e9;
+  background-image: radial-gradient(#dba9ba 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  font-family: Georgia, serif;
+  color: #985b70;
+  text-align: center;
+  padding: 24px;
+}
+.card {
+  width: 100%;
+  max-width: 390px;
+  background: #fffaf4;
+  border: 5px double #d7a3b4;
+  padding: 35px 22px;
+  box-shadow: 0 12px 40px #a56c8525;
+  border-radius: 8px;
+  animation: appear 1s ease;
+}
+h1 {
+  font-size: 37px;
+  font-weight: normal;
+  font-style: italic;
+}
+h2 { font-weight: normal; }
+p { line-height: 1.7; }
+.small {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.bow { font-size: 55px; }
+.envelope {
+  font-size: 95px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+}
+button {
+  border: 1px solid #b97e92;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+}
+.yes {
+  background: #b97e92;
+  color: white;
+}
+.no {
+  background: transparent;
+  color: #985b70;
+}
+.details {
+  border-top: 1px solid #dfb8c5;
+  border-bottom: 1px solid #dfb8c5;
+  margin: 22px 0;
+  padding: 14px;
+  line-height: 1.9;
+}
+.hidden { display: none; }
+.signature {
+  font-style: italic;
+  margin-top: 25px;
+}
+.particle {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  animation: fall 4s linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="cover">
+  <div class="bow">🎀</div>
+  <p class="small">A LITTLE SURPRISE</p>
+  <h1>For Razan</h1>
+  <div class="envelope" onclick="openInvite()">💌</div>
+  <p>Something sweet awaits you...</p>
+  <button class="yes" onclick="openInvite()">
+    Open your invitation ♡
+  </button>
+</div>
+
+<div class="card hidden" id="invite">
+  <div class="bow">🎀</div>
+  <p class="small">A LITTLE BIRTHDAY INVITATION</p>
+  <h1>Dear Razan,</h1>
+  <p>Your special day deserves a little celebration!</p>
+  <div style="font-size:48px">🎂 ☕</div>
+  <h2>Birthday coffee with me?</h2>
+  <p>A cup of coffee, a little sweetness,
+  and a celebration of you.</p>
+
+  <div class="details">
+    <strong>Tuesday, December 22</strong><br>
+    4:15 PM<br>
+    Yuma Café
+  </div>
+
+  <p>Will you join me?</p>
+  <button class="yes" onclick="celebrate()">Of course! ♡</button>
+  <button class="no" onclick="later()">Maybe later</button>
+
+  <p class="signature">With love, Asayel ♡</p>
+</div>
+
+<div class="card hidden" id="accepted">
+  <div class="bow">🎀</div>
+  <h1>It's a birthday date!</h1>
+  <div style="font-size:60px">🎂</div>
+  <p>Can't wait to celebrate you, birthday girl!</p>
+  <div class="details">
+    December 22, 2026<br>
+    4:15 PM — Yuma Café
+  </div>
+  <p>See you, pretty girl! ♡</p>
+  <p class="signature">Love, Asayel</p>
+</div>
+
+<div class="card hidden" id="later">
+  <div class="bow">💗</div>
+  <h1>Another little date?</h1>
+  <p>We can always find another time to celebrate together.</p>
+  <button class="yes" onclick="back()">Go back ♡</button>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function openInvite() {
+  show('invite');
+}
+
+function celebrate() {
+  show('accepted');
+  const shapes = ['🎀','♡','💗','✨','🌸','💕'];
+  for (let i = 0; i < 65; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (12 + Math.random()*23) + 'px';
+    p.style.animationDelay = Math.random()*2 + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 6500);
+  }
+}
+
+function later() {
+  show('later');
+}
+
+function back() {
+  show('invite');
+}
+</script>
+
+</body>
+</html>
