@@ -61,6 +61,12 @@ button {
   background: #b97e92;
   color: white;
 }
+.no {
+  background: #fffaf4;
+  color: #985b70;
+  z-index: 100;
+  white-space: nowrap;
+}
 .details {
   border-top: 1px solid #dfb8c5;
   border-bottom: 1px solid #dfb8c5;
@@ -124,7 +130,8 @@ button {
   </div>
 
   <p>Will you join me?</p>
-  <button class="yes" onclick="celebrate()">Of course! ♡</button>
+  <button class="yes" id="yesBtn" onclick="celebrate()">Of course! ♡</button>
+  <button class="no" id="noBtn">Maybe later</button>
 
   <p class="signature">With love, Asayel ♡</p>
 </div>
@@ -154,7 +161,55 @@ function openInvite() {
   show('invite');
 }
 
+const noBtn = document.getElementById('noBtn');
+
+function runAway(event) {
+  if (event) event.preventDefault();
+
+  const old = noBtn.getBoundingClientRect();
+  const yes = document.getElementById('yesBtn').getBoundingClientRect();
+  const w = noBtn.offsetWidth;
+  const h = noBtn.offsetHeight;
+
+  if (noBtn.parentElement !== document.body) {
+    const placeholder = document.createElement('span');
+    placeholder.style.display = 'inline-block';
+    placeholder.style.width = (w + 10) + 'px';
+    placeholder.style.height = h + 'px';
+    noBtn.before(placeholder);
+    document.body.appendChild(noBtn);
+  }
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.margin = '0';
+
+  const maxX = Math.max(12, window.innerWidth - w - 12);
+  const maxY = Math.max(12, window.innerHeight - h - 12);
+  let x, y;
+
+  for (let i = 0; i < 100; i++) {
+    x = 12 + Math.random() * (maxX - 12);
+    y = 12 + Math.random() * (maxY - 12);
+
+    const away = Math.hypot(x - old.left, y - old.top) > 100;
+    const overlapsYes =
+      x < yes.right + 10 &&
+      x + w > yes.left - 10 &&
+      y < yes.bottom + 10 &&
+      y + h > yes.top - 10;
+
+    if (away && !overlapsYes) break;
+  }
+
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('pointerdown', runAway);
+noBtn.addEventListener('click', runAway);
+
 function celebrate() {
+  noBtn.style.display = 'none';
   show('accepted');
   const shapes = ['🎀','♡','💗','✨','🌸','💕'];
   for (let i = 0; i < 65; i++) {
